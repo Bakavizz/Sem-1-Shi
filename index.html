@@ -82,6 +82,9 @@
       --toast-bg: rgba(16, 26, 46, 0.9);
       --toast-fg: #fff;
       --toast-border: rgba(255, 255, 255, 0.26);
+      --excl-fg: #fda4af;
+      --excl-bg: rgba(244, 63, 94, 0.11);
+      --excl-border: rgba(251, 113, 133, 0.34);
     }
 
     /* Subject colors — Liquid Glass */
@@ -139,6 +142,9 @@
       --toast-border: #121316;
       --signal: #d63b2f;
       --grid-dot: rgba(18, 19, 22, 0.08);
+      --excl-fg: #b42318;
+      --excl-bg: rgba(214, 59, 47, 0.08);
+      --excl-border: rgba(214, 59, 47, 0.34);
     }
 
     [data-theme="paper"] [data-subj="math"],
@@ -195,6 +201,9 @@
       --toast-border: #f3f0e8;
       --signal: #ff5c48;
       --grid-dot: rgba(243, 240, 232, 0.065);
+      --excl-fg: #ff8a7a;
+      --excl-bg: rgba(255, 92, 72, 0.12);
+      --excl-border: rgba(255, 92, 72, 0.38);
     }
 
     [data-theme="carbon"] [data-subj="math"],
@@ -249,6 +258,9 @@
       --toast-bg: #ffd23f;
       --toast-fg: #0b1540;
       --toast-border: #0b1540;
+      --excl-fg: #0b1540;
+      --excl-bg: #ffe4e1;
+      --excl-border: #0b1540;
     }
 
     [data-theme="blueprint"] [data-subj="math"],
@@ -306,6 +318,9 @@
       --toast-bg: rgba(15, 23, 38, 0.95);
       --toast-fg: #d1fae5;
       --toast-border: rgba(16, 185, 129, 0.42);
+      --excl-fg: #fda4af;
+      --excl-bg: rgba(244, 63, 94, 0.12);
+      --excl-border: rgba(244, 63, 94, 0.34);
     }
 
     [data-theme="aurora"] [data-subj="math"],
@@ -1770,6 +1785,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
+      align-items: start;
     }
 
     .syllabus-card {
@@ -1982,6 +1998,91 @@
       font-size: 0.73rem;
       color: var(--card-dim);
       margin-right: 5px;
+    }
+
+    .topic-no-excl {
+      margin: -2px 10px 4px 41px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.02em;
+      color: var(--card-dim);
+    }
+
+    .topic-excl {
+      margin: 2px 6px 6px 38px;
+      padding: 7px 10px;
+      border-radius: calc(var(--radius-sm) * 0.75);
+      background: var(--excl-bg);
+      border: 1px solid var(--excl-border);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--card-muted);
+    }
+
+    [data-theme="paper"] .topic-excl,
+    [data-theme="carbon"] .topic-excl {
+      border-radius: 0;
+      border-left-width: 3px;
+    }
+
+    [data-theme="blueprint"] .topic-excl {
+      border-radius: 8px;
+      border: 2px solid #0b1540;
+      color: #0b1540;
+    }
+
+    .excl-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--excl-fg);
+      margin-bottom: 3px;
+    }
+
+    .excl-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .excl-list li {
+      position: relative;
+      padding-left: 11px;
+    }
+
+    .excl-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--excl-fg);
+      font-weight: 700;
+    }
+
+    .syllabus-footnote {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.74rem;
+      line-height: 1.42;
+      color: var(--card-dim);
+    }
+
+    .syllabus-footnote strong {
+      color: var(--card-muted);
+      font-weight: 600;
+    }
+
+    [data-theme="blueprint"] .syllabus-footnote {
+      border-top: 2px dashed rgba(11, 21, 64, 0.25);
+      color: #2d3866;
+    }
+
+    [data-theme="blueprint"] .syllabus-footnote strong {
+      color: #0b1540;
     }
 
     /* =====================================================================
@@ -2461,6 +2562,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
+      align-items: start;
     }
 
     /* =====================================================================
@@ -3110,7 +3212,7 @@
           shortName: "Math",
           accentRgb: "129, 140, 248",
           wide: false,
-          desc: "Complex numbers, hyperbolic functions, matrices, partial diff & numerical methods.",
+          desc: "Complex numbers, hyperbolic functions, partial diff, applications, matrices & numerical methods.",
           icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l6 8-6 8h11"/></svg>`,
           resources: {
             lectures: [
@@ -3149,11 +3251,30 @@
           syllabus: [
             "Complex Numbers",
             "Hyperbolic Functions",
-            "Matrices",
             "Partial Differentiation",
             "Application of Differentiation",
+            "Matrices",
             "Numerical Methods"
-          ]
+          ],
+          syllabusExclusions: {
+            0: [],
+            1: [
+              "Separation of real and imaginary parts of inverse hyperbolic functions."
+            ],
+            2: [],
+            3: [
+              "Leibniz’s Theorem."
+            ],
+            4: [
+              "PAQ Form of Matrices.",
+              "Representation of a matrix as the sum of Hermitian and Skew-Hermitian matrices."
+            ],
+            5: [
+              "Taylor’s series.",
+              "Maclaurin’s series expansion of: sin⁻¹(x), cos⁻¹(x), tan⁻¹(x) (no inverse ones)."
+            ]
+          },
+          syllabusNote: "All other topics from all six modules are included in the examination syllabus."
         },
         {
           id: "bee",
@@ -3390,6 +3511,7 @@
     const THEME_MAP = new Map(THEMES.map(t => [t.id, t]));
     const BLUEPRINT_GLYPHS = { math: "∂", bee: "∿", phy: "λ", chem: "⌬", mech: "ΣF" };
     const STORAGE_KEY = "sem1hub_progress_sem1_v2";
+    const MATH_REORDER_FLAG = "sem1hub_math_mod5_migrated_v1";
     const THEME_KEY = "sem1hub_theme_v1";
 
     /* ================= STATE, MAPS & DOM CACHES ================= */
@@ -3460,7 +3582,23 @@
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
+        const prog = raw ? JSON.parse(raw) : {};
+        if (!localStorage.getItem(MATH_REORDER_FLAG)) {
+          if (raw) {
+            const oldM2 = Boolean(prog["math:2"]);
+            const oldM3 = Boolean(prog["math:3"]);
+            const oldM4 = Boolean(prog["math:4"]);
+            delete prog["math:2"];
+            delete prog["math:3"];
+            delete prog["math:4"];
+            if (oldM3) prog["math:2"] = true;
+            if (oldM4) prog["math:3"] = true;
+            if (oldM2) prog["math:4"] = true;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(prog));
+          }
+          localStorage.setItem(MATH_REORDER_FLAG, "1");
+        }
+        return prog;
       } catch {
         return {};
       }
@@ -3757,6 +3895,28 @@
       });
     }
 
+    function renderTopicMetaHtml(subj, idx) {
+      if (!subj.syllabusExclusions) return "";
+      const list = subj.syllabusExclusions[idx];
+      if (!list) return "";
+      if (!list.length) {
+        return `<div class="topic-no-excl">No exclusions</div>`;
+      }
+      return `
+        <div class="topic-excl">
+          <span class="excl-tag">Excluded</span>
+          <ul class="excl-list">
+            ${list.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderSyllabusFootnoteHtml(subj) {
+      if (!subj.syllabusNote) return "";
+      return `<p class="syllabus-footnote"><strong>Note:</strong> ${escapeHtml(subj.syllabusNote)}</p>`;
+    }
+
     function renderSyllabusGrid() {
       let doneAll = 0;
       STUDY_DATA.subjects.forEach(s => {
@@ -3790,10 +3950,12 @@
                         <span class="topic-num">${tIdx + 1}.</span>${escapeHtml(topicText)}
                       </span>
                     </label>
+                    ${renderTopicMetaHtml(subj, tIdx)}
                   </li>
                 `;
               }).join("")}
             </ul>
+            ${renderSyllabusFootnoteHtml(subj)}
           </article>
         `;
       }).join("");
@@ -3960,10 +4122,12 @@
                     <span class="check-orb">${ICONS.check}</span>
                     <span class="topic-text"><span class="topic-num">${idx + 1}.</span>${escapeHtml(topicText)}</span>
                   </label>
+                  ${renderTopicMetaHtml(subj, idx)}
                 </li>
               `;
             }).join("")}
           </ul>
+          ${renderSyllabusFootnoteHtml(subj)}
         </section>
       `;
 
@@ -4190,11 +4354,19 @@
             });
           });
         });
-        s.syllabus.forEach(topicText => {
+        s.syllabus.forEach((topicText, tIdx) => {
           items.push({
-            title: topicText, sub: `${s.shortName} · Sem 1 Syllabus`,
+            title: topicText, sub: `${s.shortName} · Module ${tIdx + 1} · Sem 1 Syllabus`,
             tag: "TOPIC", action: () => openSubject(s.id, "lectures")
           });
+          if (s.syllabusExclusions && Array.isArray(s.syllabusExclusions[tIdx])) {
+            s.syllabusExclusions[tIdx].forEach(exclText => {
+              items.push({
+                title: exclText, sub: `${s.shortName} · Module ${tIdx + 1} (${topicText}) — Excluded`,
+                tag: "EXCLUDED", action: () => openSubject(s.id, "lectures")
+              });
+            });
+          }
         });
       });
       STUDY_DATA.extraVault.forEach(v => {
